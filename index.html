@@ -363,7 +363,7 @@ h2.section-title{font-size:clamp(3rem,6vw,6.6rem);line-height:.88;letter-spacing
 </head>
 <body>
 <div class="cursor-dot" id="cursorDot"></div><div class="cursor-ring" id="cursorRing"></div>
-<header class="nav"><div class="container nav-inner"><a class="brand" href="#top"><strong>NUR ABDULLAH</strong><span>PORTFOLIO · 2026</span></a><div class="lang-toggle" aria-label="Language selector"><button class="active" data-lang="id" type="button">ID</button><span>/</span><button data-lang="en" type="button">EN</button></div><button aria-label="Buka menu" class="menu" id="menu">☰</button><ul class="nav-links" id="navLinks"><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#social">Social</a></li><li><a href="#contact">Contact</a></li></ul></div></header>
+<header class="nav"><div class="container nav-inner"><a class="brand" href="#top"><strong>NUR ABDULLAH</strong><span>PORTFOLIO · 2026</span></a><div class="lang-toggle" aria-label="Language selector"><button class="active" data-lang="id" type="button" onclick="window.setPortfolioLanguage && window.setPortfolioLanguage('id')">ID</button><span>/</span><button data-lang="en" type="button" onclick="window.setPortfolioLanguage && window.setPortfolioLanguage('en')">EN</button></div><button aria-label="Buka menu" class="menu" id="menu">☰</button><ul class="nav-links" id="navLinks"><li><a href="#about">About</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#social">Social</a></li><li><a href="#contact">Contact</a></li></ul></div></header>
 <main id="top">
 <section class="hero"><div class="container hero-inner"><div class="hero-copy reveal"><div class="hero-kicker"><span aria-hidden="true" class="icon-chip"><svg viewbox="0 0 24 24"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"></path></svg></span>01 / 08 · Editorial Portfolio</div><h1 class="hero-title"><span>NUR</span><span>ABDULLAH</span><span class="last">KHOLIQ</span></h1><div class="hero-role"><span>S1 Pharmacy Student</span><strong>Pharmacy Student &amp; Digital Content Creator</strong></div><div class="hero-actions"><a class="btn primary" href="#projects">View Portfolio ↗</a><a class="btn" href="#contact">Let's Connect</a></div><div class="hero-meta"><div>DISCIPLINE<b>Pharmacy</b></div><div>CREATIVE<b>Digital Content</b></div><div>LOCATION<b>Tangerang</b></div></div></div><div class="hero-art reveal"><div class="portrait-wrap"><img alt="Nur Abdullah Kholiq — portrait" class="hero-person" loading="eager" src="./assets/hero-portrait.png"/></div></div><div class="scroll-cue">Scroll to explore</div></div></section>
 <section class="section" id="about"><div class="container"><div class="section-head reveal"><span class="section-no">02 / 08</span><div><span class="eyebrow" data-icon="about"><svg aria-hidden="true" class="icon-svg" viewbox="0 0 30 30"><path d="M15 14c3.2 0 5.8-2.6 5.8-5.8S18.2 2.4 15 2.4 9.2 5 9.2 8.2 11.8 14 15 14Z"></path><path d="M4.2 22.5c.8-3.5 4.8-5.6 10.8-5.6s10 2.1 10.8 5.6"></path></svg>The Journey</span><h2 class="section-title">ABOUT<br/><i>ME</i></h2></div></div><div class="about-grid"><div class="about-photo reveal"><img alt="Nur Abdullah Kholiq — pharmacy practical portrait" loading="lazy" src="./assets/about-portrait.png"/></div><div class="about-copy reveal"><span class="eyebrow">Pharmacy × Digital Creative</span><h3>Between <i>science</i> and storytelling.</h3><p class="lead">Mahasiswa S1 Farmasi Klinis &amp; Komunitas di STIKes Widya Dharma Husada yang menggabungkan kompetensi kefarmasian dengan keahlian di bidang digital content creation, social media management, dan public speaking. Memiliki pengalaman praktis sebagai Asisten Tenaga Teknis Kefarmasian (ATTK) sekaligus pengelola media sosial, e-commerce, dan desain konten promosi. Adaptif terhadap perkembangan teknologi digital dan terbiasa menciptakan konten edukatif yang informatif serta estetis.</p><div class="about-tags"><span class="tag">Pharmacy</span><span class="tag">Digital Content</span><span class="tag">Communication</span><span class="tag">Creative Design</span></div></div></div><div class="about-proof"><div><span>FIELD</span><strong>Pharmacy</strong></div><div><span>CREATIVE</span><strong>Digital Content</strong></div><div><span>ROLE</span><strong>Student · Creator</strong></div></div></div></div></section>
@@ -490,5 +490,62 @@ snapshotOriginalText();
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
 setLanguage(localStorage.getItem('portfolio-language')||'id');
 
+</script>
+
+<script>
+/* Standalone language controller: intentionally independent from the main site script. */
+(function(){
+  const originals=new Map();
+  const en={
+    "Asisten Tenaga Teknis Kefarmasian":"Pharmacy Technical Assistant",
+    "Operasional Apotek · 6 Bulan":"Pharmacy Operations · 6 Months",
+    "Bertanggung jawab atas pelayanan resep dokter, peracikan obat, dan pelayanan penjualan obat secara langsung maupun online.":"Responsible for prescription services, medication preparation, and direct and online medicine sales support.",
+    "Melakukan Pelayanan Informasi Obat (PIO) dan edukasi dasar terkait aturan penggunaan obat kepada pasien.":"Provided basic medicine information and patient education regarding proper medication use.",
+    "Mengelola manajemen stok obat, penerimaan produk, serta administrasi penjualan harian apotek.":"Supported medication stock management, product receiving, and daily pharmacy sales administration.",
+    "Merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
+    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva, serta mengedit video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
+    "Mengoperasikan e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia.":"Supported pharmacy e-commerce operations across TikTok Shop, Shopee, and Tokopedia.",
+    "Mengelola dan merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Managed and planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
+    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva serta melakukan editing video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
+    "Mengelola e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia untuk meningkatkan jangkauan penjualan online.":"Managed pharmacy e-commerce support across TikTok Shop, Shopee, and Tokopedia to expand online sales reach.",
+    "Host Live Streaming Properti":"Property Live Streaming Host",
+    "Menyusun alur presentasi (scripting) dan membawakan sesi live streaming interaktif secara langsung untuk pemasaran kawasan properti strategis di area Tangerang (BSD City & Park Serpong).":"Prepared presentation scripts and hosted interactive live-streaming sessions to market strategic property developments in the Tangerang area (BSD City & Park Serpong).",
+    "Membangun keterikatan (engagement) audiens melalui teknik komunikasi publik yang persuasif.":"Built audience engagement through persuasive public communication techniques.",
+    "Magang Asisten Apoteker":"Pharmacy Assistant Intern",
+    "Membantu penyiapan dan peracikan obat sesuai resep, serta pengelolaan stok obat di bawah pengawasan Apoteker.":"Assisted with medication preparation according to prescriptions and supported stock management under pharmacist supervision.",
+    "Memberikan layanan pelanggan (hospitality), manajemen waktu, dan komunikasi aktif di lingkungan operasional restoran.":"Provided customer service, time management, and active communication in a restaurant operations environment.",
+    "Kolase visual utama dari hasil karya kreatif.":"A primary visual collage showcasing selected creative work.",
+    "Materi dan pengelolaan visual media sosial Apotek LakuFarma.":"Social media visual materials and content management for Apotek LakuFarma.",
+    "Referensi tampilan akun sosial LakuFarma dari materi portfolio.":"A portfolio showcase of LakuFarma's social media presence.",
+    "Project personal yang menggabungkan literasi medis, narasi, dan perancangan visual estetis.":"A personal project combining medical literacy, narrative, and aesthetic visual design.",
+    "Akun personal dan showcase karya visual.":"Personal account and showcase of visual work.",
+    "Eksplorasi visual bertema pharmacy dan komunikasi kesehatan.":"Visual exploration focused on pharmacy and health communication.",
+    "Pengelolaan e-commerce dan konten penjualan online di TikTok Shop, Shopee, dan Tokopedia.":"E-commerce management and online sales content across TikTok Shop, Shopee, and Tokopedia.",
+    "Instagram Karya":"Creative Instagram","Social Media Apotek":"Pharmacy Social Media","Instagram Apotek":"Pharmacy Instagram"
+  };
+  function capture(){
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+    let n; while(n=w.nextNode()) if(n.nodeValue.trim() && !originals.has(n)) originals.set(n,n.nodeValue);
+    document.querySelectorAll('.project').forEach(p=>{ if(!p.dataset.idOriginalDesc)p.dataset.idOriginalDesc=p.dataset.desc||''; });
+  }
+  window.setPortfolioLanguage=function(lang){
+    capture();
+    originals.forEach((original,node)=>{
+      const trimmed=original.trim();
+      node.nodeValue=(lang==='en'&&en[trimmed]) ? original.replace(trimmed,en[trimmed]) : original;
+    });
+    document.querySelectorAll('.project').forEach(p=>{
+      const id=p.dataset.idOriginalDesc||'';
+      p.dataset.desc=(lang==='en'&&en[id])?en[id]:id;
+    });
+    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
+    document.documentElement.lang=lang==='en'?'en':'id';
+    try{localStorage.setItem('portfolio-language',lang)}catch(e){}
+  };
+  capture();
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>window.setPortfolioLanguage(b.dataset.lang)));
+  const saved=(()=>{try{return localStorage.getItem('portfolio-language')}catch(e){return null}})();
+  if(saved) window.setPortfolioLanguage(saved);
+})();
 </script>
 </body></html>
