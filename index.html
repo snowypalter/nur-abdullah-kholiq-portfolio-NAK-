@@ -548,4 +548,73 @@ setLanguage(localStorage.getItem('portfolio-language')||'id');
   if(saved) window.setPortfolioLanguage(saved);
 })();
 </script>
+
+<script>
+/* Final ID/EN controller: explicit selector-based translation for reliable visible changes. */
+(function () {
+  const aboutEn = "A Clinical and Community Pharmacy undergraduate at STIKes Widya Dharma Husada, combining pharmaceutical knowledge with expertise in digital content creation, social media management, and public speaking. I have practical experience as a Pharmacy Technical Assistant while also supporting social media, e-commerce operations, and promotional content design. I am adaptable to digital technology and experienced in creating informative and visually engaging educational content.";
+  const eduEn = "An active final-year student focused on clinical pharmacy, scientific studies, and community-based healthcare services. Trusted to serve as Class President, acting as a communication bridge between lecturers and students while coordinating class academic activities.";
+  function originals() {
+    const selectors = ['.about-copy .lead', '.edu-copy'];
+    selectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (!el.dataset.idOriginalText) el.dataset.idOriginalText = el.textContent.trim();
+      });
+    });
+  }
+  function apply(lang) {
+    originals();
+
+    const about = document.querySelector('.about-copy .lead');
+    if (about) about.textContent = lang === 'en' ? aboutEn : about.dataset.idOriginalText;
+
+    const edu = document.querySelector('.edu-copy');
+    if (edu) edu.textContent = lang === 'en' ? eduEn : edu.dataset.idOriginalText;
+
+    /* Translate the Indonesian work/project descriptions using the existing map if available. */
+    const map = {
+      "Asisten Tenaga Teknis Kefarmasian":"Pharmacy Technical Assistant",
+      "Operasional Apotek · 6 Bulan":"Pharmacy Operations · 6 Months",
+      "Bertanggung jawab atas pelayanan resep dokter, peracikan obat, dan pelayanan penjualan obat secara langsung maupun online.":"Responsible for prescription services, medication preparation, and direct and online medicine sales support.",
+      "Melakukan Pelayanan Informasi Obat (PIO) dan edukasi dasar terkait aturan penggunaan obat kepada pasien.":"Provided basic medicine information and patient education regarding proper medication use.",
+      "Mengelola manajemen stok obat, penerimaan produk, serta administrasi penjualan harian apotek.":"Supported medication stock management, product receiving, and daily pharmacy sales administration.",
+      "Mengelola dan merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Managed and planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
+      "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva serta melakukan editing video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
+      "Mengoperasikan e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia.":"Supported pharmacy e-commerce operations across TikTok Shop, Shopee, and Tokopedia.",
+      "Host Live Streaming Properti":"Property Live Streaming Host",
+      "Magang Asisten Apoteker":"Pharmacy Assistant Intern"
+    };
+
+    document.querySelectorAll('h1,h2,h3,h4,p,span,strong,b,li,a,button').forEach(el => {
+      if (el.children.length === 0) {
+        if (!el.dataset.idOriginalText) el.dataset.idOriginalText = el.textContent.trim();
+        const original = el.dataset.idOriginalText;
+        if (lang === 'en' && map[original]) el.textContent = map[original];
+        else if (lang === 'id' && map[original]) el.textContent = original;
+      }
+    });
+
+    document.querySelectorAll('[data-lang]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+      btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
+    });
+    document.documentElement.lang = lang === 'en' ? 'en' : 'id';
+    try { localStorage.setItem('portfolio-language', lang); } catch(e) {}
+  }
+
+  window.setPortfolioLanguage = apply;
+
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.onclick = function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      apply(this.dataset.lang);
+      return false;
+    };
+  });
+
+  const saved = (() => { try { return localStorage.getItem('portfolio-language'); } catch(e) { return null; } })();
+  apply(saved === 'en' ? 'en' : 'id');
+})();
+</script>
 </body></html>
