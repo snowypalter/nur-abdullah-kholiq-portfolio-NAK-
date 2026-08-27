@@ -422,199 +422,150 @@ if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:
  },{passive:true});
 }
 
-/* Bilingual text layer — preserves the original design, structure, media, links and interactions. */
-const originalText = new Map();
-const translations = {
-  en: {
+
+</script>
+<style id="language-toggle-fix">
+.lang-toggle{position:relative;z-index:1005;pointer-events:auto}
+.lang-toggle button{position:relative;z-index:1006;pointer-events:auto!important;touch-action:manipulation}
+</style>
+<script>
+/* CLEAN BILINGUAL CONTROLLER — single source of truth */
+(function () {
+  const originals = new Map();
+
+  const en = {
+    "Mahasiswa S1 Farmasi Klinis & Komunitas di STIKes Widya Dharma Husada yang menggabungkan kompetensi kefarmasian dengan keahlian di bidang digital content creation, social media management, dan public speaking. Memiliki pengalaman praktis sebagai Asisten Tenaga Teknis Kefarmasian (ATTK) sekaligus pengelola media sosial, e-commerce, dan desain konten promosi. Adaptif terhadap perkembangan teknologi digital dan terbiasa menciptakan konten edukatif yang informatif serta estetis.":"A Clinical and Community Pharmacy undergraduate at STIKes Widya Dharma Husada, combining pharmaceutical knowledge with expertise in digital content creation, social media management, and public speaking. I have practical experience as a Pharmacy Technical Assistant while also supporting social media, e-commerce operations, and promotional content design. Adaptable to digital technology, I am experienced in creating informative and visually engaging educational content.",
+
+    "Mahasiswa aktif semester akhir yang berfokus pada pendalaman farmasi klinis, kajian saintifik, serta pelayanan kesehatan berbasis komunitas. Dipercaya menjabat sebagai Ketua Kelas, menjadi jembatan komunikasi antara dosen dan mahasiswa, mengkoordinasikan kegiatan akademik harian, serta memimpin diskusi dan kerja kelompok dalam berbagai tugas serta praktikum laboratorium.":"An active final-year student focused on clinical pharmacy, scientific studies, and community-based healthcare services. Trusted to serve as Class President, acting as a communication bridge between lecturers and students while coordinating daily academic activities and leading discussions and group work across coursework and laboratory practice.",
+
+    "Lulusan jurusan Farmasi yang telah membangun fondasi dasar ilmu kefarmasian sejak bangku sekolah menengah. Aktif mempelajari dasar-dasar peracikan obat, administrasi apotek, serta keselamatan kerja laboratorium. Pengalaman dasar ini menjadi pijakan awal dalam menjalani magang asisten apoteker dan melanjutkan studi ke jenjang perguruan tinggi.":"A Pharmacy graduate who built a strong foundation in pharmaceutical sciences during vocational secondary education. Studied the fundamentals of medication preparation, pharmacy administration, and laboratory safety. This early experience became the foundation for a pharmacy assistant internship and continued studies at university.",
+
+    "Ketua Kelas · Communication & Coordination":"Class President · Communication & Coordination",
+    "Menjadi jembatan komunikasi antara dosen dan mahasiswa, mengkoordinasikan kegiatan akademik harian, serta memimpin diskusi dan kerja kelompok.":"Acted as a communication bridge between lecturers and students, coordinated daily academic activities, and led discussions and group work.",
+
+    "Pelayanan Kefarmasian":"Pharmacy Services",
+    "Administrasi Apotek":"Pharmacy Administration",
+    "Edukasi Obat":"Medication Education",
+
     "Asisten Tenaga Teknis Kefarmasian":"Pharmacy Technical Assistant",
     "Operasional Apotek · 6 Bulan":"Pharmacy Operations · 6 Months",
     "Bertanggung jawab atas pelayanan resep dokter, peracikan obat, dan pelayanan penjualan obat secara langsung maupun online.":"Responsible for prescription services, medication preparation, and direct and online medicine sales support.",
-    "Melakukan Pelayanan Informasi Obat (PIO) dan edukasi dasar terkait aturan penggunaan obat kepada pasien.":"Provided basic medicine information and patient education regarding proper medication use.",
+    "Melakukan Pelayanan Informasi Obat (PIO) dan edukasi dasar terkait aturan penggunaan obat kepada pasien.":"Provided medicine information services and basic patient education regarding proper medication use.",
     "Mengelola manajemen stok obat, penerimaan produk, serta administrasi penjualan harian apotek.":"Supported medication stock management, product receiving, and daily pharmacy sales administration.",
     "Merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
-    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva, serta mengedit video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
+    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva, serta mengedit video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited short-form content using CapCut.",
     "Mengoperasikan e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia.":"Supported pharmacy e-commerce operations across TikTok Shop, Shopee, and Tokopedia.",
+
     "Mengelola dan merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Managed and planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
-    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva serta melakukan editing video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
-    "Mengelola e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia untuk meningkatkan jangkauan penjualan online.":"Managed pharmacy e-commerce support across TikTok Shop, Shopee, and Tokopedia to expand online sales reach.",
+    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva serta melakukan editing video konten melalui CapCut.":"Created promotional designs and health education materials using Canva and edited content videos using CapCut.",
+    "Mengelola e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia untuk meningkatkan jangkauan penjualan online.":"Supported pharmacy e-commerce operations across TikTok Shop, Shopee, and Tokopedia to expand online sales reach.",
+
     "Host Live Streaming Properti":"Property Live Streaming Host",
-    "Menyusun alur presentasi (scripting) dan membawakan sesi live streaming interaktif secara langsung untuk pemasaran kawasan properti strategis di area Tangerang (BSD City & Park Serpong).":"Prepared presentation scripts and hosted interactive live-streaming sessions to market strategic property developments in the Tangerang area (BSD City & Park Serpong).",
+    "Menyusun alur presentasi (scripting) dan membawakan sesi live streaming interaktif secara langsung untuk pemasaran kawasan properti strategis di area Tangerang (BSD City & Park Serpong).":"Prepared presentation scripts and hosted interactive live-streaming sessions to market strategic property developments in the Tangerang area, including BSD City and Park Serpong.",
     "Membangun keterikatan (engagement) audiens melalui teknik komunikasi publik yang persuasif.":"Built audience engagement through persuasive public communication techniques.",
+
     "Magang Asisten Apoteker":"Pharmacy Assistant Intern",
-    "Membantu penyiapan dan peracikan obat sesuai resep, serta pengelolaan stok obat di bawah pengawasan Apoteker.":"Assisted with medication preparation according to prescriptions and supported stock management under pharmacist supervision.",
+    "Membantu penyiapan dan peracikan obat sesuai resep, serta pengelolaan stok obat di bawah pengawasan Apoteker.":"Assisted with medication preparation according to prescriptions and supported inventory management under pharmacist supervision.",
+
     "Memberikan layanan pelanggan (hospitality), manajemen waktu, dan komunikasi aktif di lingkungan operasional restoran.":"Provided customer service, time management, and active communication in a restaurant operations environment.",
-    "Kolase visual utama dari hasil karya kreatif.":"A primary visual collage showcasing selected creative work.",
+
+    "Kolase visual utama dari hasil karya kreatif.":"A curated visual collage showcasing selected creative work.",
     "Materi dan pengelolaan visual media sosial Apotek LakuFarma.":"Social media visual materials and content management for Apotek LakuFarma.",
     "Referensi tampilan akun sosial LakuFarma dari materi portfolio.":"A portfolio showcase of LakuFarma's social media presence.",
     "Project personal yang menggabungkan literasi medis, narasi, dan perancangan visual estetis.":"A personal project combining medical literacy, narrative, and aesthetic visual design.",
-    "Akun personal dan showcase karya visual.":"Personal account and showcase of visual work.",
+    "Akun personal dan showcase karya visual.":"A personal account and showcase of visual work.",
     "Eksplorasi visual bertema pharmacy dan komunikasi kesehatan.":"Visual exploration focused on pharmacy and health communication.",
-    "Pengelolaan e-commerce dan konten penjualan online di TikTok Shop, Shopee, dan Tokopedia.":"E-commerce management and online sales content across TikTok Shop, Shopee, and Tokopedia.",
+    "Pengelolaan e-commerce dan konten penjualan online di TikTok Shop, Shopee, dan Tokopedia.":"E-commerce operations and online sales content across TikTok Shop, Shopee, and Tokopedia.",
+
     "Instagram Karya":"Creative Instagram",
     "Social Media Apotek":"Pharmacy Social Media",
     "Instagram Apotek":"Pharmacy Instagram",
+    "TikTok Apotek":"Pharmacy TikTok",
     "Tutup":"Close",
-    "Buka menu":"Open menu"
-  }
-};
-function snapshotOriginalText(){
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  let node;
-  while(node=walker.nextNode()){
-    const value=node.nodeValue;
-    if(value && value.trim() && !originalText.has(node)) originalText.set(node,value);
-  }
-  document.querySelectorAll('.project').forEach(p=>{
-    if(!p.dataset.originalDesc) p.dataset.originalDesc=p.dataset.desc||'';
-    if(!p.dataset.originalTitle) p.dataset.originalTitle=p.dataset.title||'';
-  });
-}
-function setLanguage(lang){
-  snapshotOriginalText();
-  document.documentElement.lang=lang==='en'?'en':'id';
-  document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-  originalText.forEach((value,node)=>{
-    const key=value.trim();
-    node.nodeValue=lang==='en' && translations.en[key] ? value.replace(key,translations.en[key]) : value;
-  });
-  document.querySelectorAll('.project').forEach(p=>{
-    const id=p.dataset.originalDesc||'';
-    p.dataset.desc=lang==='en' && translations.en[id] ? translations.en[id] : id;
-  });
-  document.title=lang==='en'
-    ? 'Nur Abdullah Kholiq — Pharmacy Student & Digital Content Creator'
-    : 'Nur Abdullah Kholiq — Mahasiswa Farmasi & Digital Content Creator';
-  localStorage.setItem('portfolio-language',lang);
-}
-snapshotOriginalText();
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
-setLanguage(localStorage.getItem('portfolio-language')||'id');
-
-</script>
-
-<script>
-/* Standalone language controller: intentionally independent from the main site script. */
-(function(){
-  const originals=new Map();
-  const en={
-    "Asisten Tenaga Teknis Kefarmasian":"Pharmacy Technical Assistant",
-    "Operasional Apotek · 6 Bulan":"Pharmacy Operations · 6 Months",
-    "Bertanggung jawab atas pelayanan resep dokter, peracikan obat, dan pelayanan penjualan obat secara langsung maupun online.":"Responsible for prescription services, medication preparation, and direct and online medicine sales support.",
-    "Melakukan Pelayanan Informasi Obat (PIO) dan edukasi dasar terkait aturan penggunaan obat kepada pasien.":"Provided basic medicine information and patient education regarding proper medication use.",
-    "Mengelola manajemen stok obat, penerimaan produk, serta administrasi penjualan harian apotek.":"Supported medication stock management, product receiving, and daily pharmacy sales administration.",
-    "Merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
-    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva, serta mengedit video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
-    "Mengoperasikan e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia.":"Supported pharmacy e-commerce operations across TikTok Shop, Shopee, and Tokopedia.",
-    "Mengelola dan merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Managed and planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
-    "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva serta melakukan editing video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
-    "Mengelola e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia untuk meningkatkan jangkauan penjualan online.":"Managed pharmacy e-commerce support across TikTok Shop, Shopee, and Tokopedia to expand online sales reach.",
-    "Host Live Streaming Properti":"Property Live Streaming Host",
-    "Menyusun alur presentasi (scripting) dan membawakan sesi live streaming interaktif secara langsung untuk pemasaran kawasan properti strategis di area Tangerang (BSD City & Park Serpong).":"Prepared presentation scripts and hosted interactive live-streaming sessions to market strategic property developments in the Tangerang area (BSD City & Park Serpong).",
-    "Membangun keterikatan (engagement) audiens melalui teknik komunikasi publik yang persuasif.":"Built audience engagement through persuasive public communication techniques.",
-    "Magang Asisten Apoteker":"Pharmacy Assistant Intern",
-    "Membantu penyiapan dan peracikan obat sesuai resep, serta pengelolaan stok obat di bawah pengawasan Apoteker.":"Assisted with medication preparation according to prescriptions and supported stock management under pharmacist supervision.",
-    "Memberikan layanan pelanggan (hospitality), manajemen waktu, dan komunikasi aktif di lingkungan operasional restoran.":"Provided customer service, time management, and active communication in a restaurant operations environment.",
-    "Kolase visual utama dari hasil karya kreatif.":"A primary visual collage showcasing selected creative work.",
-    "Materi dan pengelolaan visual media sosial Apotek LakuFarma.":"Social media visual materials and content management for Apotek LakuFarma.",
-    "Referensi tampilan akun sosial LakuFarma dari materi portfolio.":"A portfolio showcase of LakuFarma's social media presence.",
-    "Project personal yang menggabungkan literasi medis, narasi, dan perancangan visual estetis.":"A personal project combining medical literacy, narrative, and aesthetic visual design.",
-    "Akun personal dan showcase karya visual.":"Personal account and showcase of visual work.",
-    "Eksplorasi visual bertema pharmacy dan komunikasi kesehatan.":"Visual exploration focused on pharmacy and health communication.",
-    "Pengelolaan e-commerce dan konten penjualan online di TikTok Shop, Shopee, dan Tokopedia.":"E-commerce management and online sales content across TikTok Shop, Shopee, and Tokopedia.",
-    "Instagram Karya":"Creative Instagram","Social Media Apotek":"Pharmacy Social Media","Instagram Apotek":"Pharmacy Instagram"
+    "Buka menu":"Open menu",
+    "Tutup menu":"Close menu"
   };
-  function capture(){
-    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-    let n; while(n=w.nextNode()) if(n.nodeValue.trim() && !originals.has(n)) originals.set(n,n.nodeValue);
-    document.querySelectorAll('.project').forEach(p=>{ if(!p.dataset.idOriginalDesc)p.dataset.idOriginalDesc=p.dataset.desc||''; });
+
+  function captureOriginals() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const value = node.nodeValue;
+      if (value && value.trim() && !originals.has(node)) originals.set(node, value);
+    }
+    document.querySelectorAll('.project').forEach(project => {
+      if (!project.dataset.idOriginalDesc) project.dataset.idOriginalDesc = project.dataset.desc || '';
+      if (!project.dataset.idOriginalTitle) project.dataset.idOriginalTitle = project.dataset.title || '';
+    });
+    const menu = document.getElementById('menu');
+    if (menu && !menu.dataset.idOriginalAria) menu.dataset.idOriginalAria = menu.getAttribute('aria-label') || '';
+    const close = document.getElementById('modalClose');
+    if (close && !close.dataset.idOriginalAria) close.dataset.idOriginalAria = close.getAttribute('aria-label') || '';
   }
-  window.setPortfolioLanguage=function(lang){
-    capture();
-    originals.forEach((original,node)=>{
-      const trimmed=original.trim();
-      node.nodeValue=(lang==='en'&&en[trimmed]) ? original.replace(trimmed,en[trimmed]) : original;
-    });
-    document.querySelectorAll('.project').forEach(p=>{
-      const id=p.dataset.idOriginalDesc||'';
-      p.dataset.desc=(lang==='en'&&en[id])?en[id]:id;
-    });
-    document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-    document.documentElement.lang=lang==='en'?'en':'id';
-    try{localStorage.setItem('portfolio-language',lang)}catch(e){}
-  };
-  capture();
-  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>window.setPortfolioLanguage(b.dataset.lang)));
-  const saved=(()=>{try{return localStorage.getItem('portfolio-language')}catch(e){return null}})();
-  if(saved) window.setPortfolioLanguage(saved);
-})();
-</script>
 
-<script>
-/* Final ID/EN controller: explicit selector-based translation for reliable visible changes. */
-(function () {
-  const aboutEn = "A Clinical and Community Pharmacy undergraduate at STIKes Widya Dharma Husada, combining pharmaceutical knowledge with expertise in digital content creation, social media management, and public speaking. I have practical experience as a Pharmacy Technical Assistant while also supporting social media, e-commerce operations, and promotional content design. I am adaptable to digital technology and experienced in creating informative and visually engaging educational content.";
-  const eduEn = "An active final-year student focused on clinical pharmacy, scientific studies, and community-based healthcare services. Trusted to serve as Class President, acting as a communication bridge between lecturers and students while coordinating class academic activities.";
-  function originals() {
-    const selectors = ['.about-copy .lead', '.edu-copy'];
-    selectors.forEach(sel => {
-      document.querySelectorAll(sel).forEach(el => {
-        if (!el.dataset.idOriginalText) el.dataset.idOriginalText = el.textContent.trim();
-      });
-    });
+  function translateTextNode(original, lang) {
+    const key = original.trim();
+    if (lang !== 'en' || !en[key]) return original;
+    return original.replace(key, en[key]);
   }
-  function apply(lang) {
-    originals();
 
-    const about = document.querySelector('.about-copy .lead');
-    if (about) about.textContent = lang === 'en' ? aboutEn : about.dataset.idOriginalText;
+  function applyLanguage(lang) {
+    captureOriginals();
 
-    const edu = document.querySelector('.edu-copy');
-    if (edu) edu.textContent = lang === 'en' ? eduEn : edu.dataset.idOriginalText;
-
-    /* Translate the Indonesian work/project descriptions using the existing map if available. */
-    const map = {
-      "Asisten Tenaga Teknis Kefarmasian":"Pharmacy Technical Assistant",
-      "Operasional Apotek · 6 Bulan":"Pharmacy Operations · 6 Months",
-      "Bertanggung jawab atas pelayanan resep dokter, peracikan obat, dan pelayanan penjualan obat secara langsung maupun online.":"Responsible for prescription services, medication preparation, and direct and online medicine sales support.",
-      "Melakukan Pelayanan Informasi Obat (PIO) dan edukasi dasar terkait aturan penggunaan obat kepada pasien.":"Provided basic medicine information and patient education regarding proper medication use.",
-      "Mengelola manajemen stok obat, penerimaan produk, serta administrasi penjualan harian apotek.":"Supported medication stock management, product receiving, and daily pharmacy sales administration.",
-      "Mengelola dan merancang strategi konten kreatif untuk media sosial resmi apotek (TikTok & Instagram).":"Managed and planned creative content strategies for the pharmacy's official social media channels (TikTok & Instagram).",
-      "Membuat desain promosi dan materi edukasi kesehatan menggunakan Canva serta melakukan editing video konten melalui CapCut.":"Created promotional designs and health education materials using Canva, and edited content videos with CapCut.",
-      "Mengoperasikan e-commerce apotek di TikTok Shop, Shopee, dan Tokopedia.":"Supported pharmacy e-commerce operations across TikTok Shop, Shopee, and Tokopedia.",
-      "Host Live Streaming Properti":"Property Live Streaming Host",
-      "Magang Asisten Apoteker":"Pharmacy Assistant Intern"
-    };
-
-    document.querySelectorAll('h1,h2,h3,h4,p,span,strong,b,li,a,button').forEach(el => {
-      if (el.children.length === 0) {
-        if (!el.dataset.idOriginalText) el.dataset.idOriginalText = el.textContent.trim();
-        const original = el.dataset.idOriginalText;
-        if (lang === 'en' && map[original]) el.textContent = map[original];
-        else if (lang === 'id' && map[original]) el.textContent = original;
-      }
+    originals.forEach((original, node) => {
+      node.nodeValue = translateTextNode(original, lang);
     });
 
-    document.querySelectorAll('[data-lang]').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.lang === lang);
-      btn.setAttribute('aria-pressed', btn.dataset.lang === lang ? 'true' : 'false');
+    document.querySelectorAll('.project').forEach(project => {
+      const desc = project.dataset.idOriginalDesc || '';
+      project.dataset.desc = lang === 'en' && en[desc] ? en[desc] : desc;
+      const title = project.dataset.idOriginalTitle || '';
+      project.dataset.title = lang === 'en' && en[title] ? en[title] : title;
     });
+
+    const menu = document.getElementById('menu');
+    if (menu) {
+      const original = menu.dataset.idOriginalAria || '';
+      menu.setAttribute('aria-label', lang === 'en' && en[original] ? en[original] : original);
+    }
+
+    const close = document.getElementById('modalClose');
+    if (close) {
+      const original = close.dataset.idOriginalAria || '';
+      close.setAttribute('aria-label', lang === 'en' && en[original] ? en[original] : original);
+    }
+
     document.documentElement.lang = lang === 'en' ? 'en' : 'id';
-    try { localStorage.setItem('portfolio-language', lang); } catch(e) {}
+    document.querySelectorAll('[data-lang]').forEach(button => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    try { localStorage.setItem('portfolio-language', lang); } catch (error) {}
   }
 
-  window.setPortfolioLanguage = apply;
+  window.setPortfolioLanguage = function(lang) {
+    applyLanguage(lang === 'en' ? 'en' : 'id');
+  };
 
-  document.querySelectorAll('[data-lang]').forEach(btn => {
-    btn.onclick = function (event) {
-      event.preventDefault();
-      event.stopPropagation();
-      apply(this.dataset.lang);
-      return false;
-    };
-  });
+  function bindLanguageButtons() {
+    document.querySelectorAll('[data-lang]').forEach(button => {
+      button.removeAttribute('onclick');
+      button.addEventListener('click', function(event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        window.setPortfolioLanguage(this.dataset.lang);
+      }, true);
+    });
+  }
 
-  const saved = (() => { try { return localStorage.getItem('portfolio-language'); } catch(e) { return null; } })();
-  apply(saved === 'en' ? 'en' : 'id');
+  captureOriginals();
+  bindLanguageButtons();
+
+  let saved = 'id';
+  try { saved = localStorage.getItem('portfolio-language') || 'id'; } catch (error) {}
+  applyLanguage(saved === 'en' ? 'en' : 'id');
 })();
 </script>
 </body></html>
